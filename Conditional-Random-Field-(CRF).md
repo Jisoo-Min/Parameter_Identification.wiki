@@ -15,7 +15,10 @@ To run our code, you need those libraries installed
 # Dataset
 
 Prepare __labeled dataset__ as an input to train CRF model. <br>
-It should be a __json file__, which is a __list of list__. <br>
+Your Dataset should meet the following conditions.
+1. Dataset is a __json file__, which is a __list of list__. <br>
+2. Label follows [__IOB representation__](https://en.wikipedia.org/wiki/Inside–outside–beginning_(tagging)), in other words, label should start with 'I', 'B' or just 'O'.
+
 You can see [the example](https://github.com/jiisoo/Parameter-Identification/blob/master/CRF/input_file_example.json) of our input_file.
 
 1. we labeled 307 sentences (by using our [labeling Tool](나중에ㅎ))
@@ -27,49 +30,49 @@ len(input_file)
 2. each list in input_file is a __list of labeled tokens__ as below.
 ```
 input_file[0]
->>> [['Given', 'X'],
- ['an', 'X'],
+>>> [['Given', 'O'],
+ ['an', 'O'],
  ['array', 'B-param'],
  ['of', 'I-param'],
  ['scores,', 'I-param'],
- ['return', 'X'],
- ['true', 'X'],
- ['if', 'X'],
- ['each', 'X'],
- ['score', 'X'],
- ['is', 'X'],
- ['equal', 'X'],
- ['or', 'X'],
- ['greater', 'X'],
- ['than', 'X'],
- ['the', 'X'],
- ['one', 'X'],
- ['before.', 'X'],
- ['The', 'X'],
+ ['return', 'O'],
+ ['true', 'O'],
+ ['if', 'O'],
+ ['each', 'O'],
+ ['score', 'O'],
+ ['is', 'O'],
+ ['equal', 'O'],
+ ['or', 'O'],
+ ['greater', 'O'],
+ ['than', 'O'],
+ ['the', 'O'],
+ ['one', 'O'],
+ ['before.', 'O'],
+ ['The', 'O'],
  ['array', 'B-param'],
- ['will', 'X'],
- ['be', 'X'],
- ['length', 'X'],
- ['2', 'X'],
- ['or', 'X'],
- ['more.', 'X']]
+ ['will', 'O'],
+ ['be', 'O'],
+ ['length', 'O'],
+ ['2', 'O'],
+ ['or', 'O'],
+ ['more.', 'O']]
 ```
 
 # How to execute code
 
-Our CRF code is [here](https://github.com/jiisoo/Parameter-Identification/blob/master/CRF/CRF_train.py) <br>
+Our CRF code is [here.](https://github.com/jiisoo/Parameter-Identification/blob/master/CRF) <br>
 (reference : [albertauyeung/python-crf-named-entity-recognition](https://github.com/albertauyeung/python-crf-named-entity-recognition))
 
-## CRF_train.py
+## [CRF_train.py](https://github.com/jiisoo/Parameter-Identification/blob/master/CRF/CRF_train.py)
 
 __command__ 
 
 ```python3 CRF_train.py [input_file.json] [output_model]```
 
-1. [input_file]
-    * Name of labeled dataset. (json file)
+1. [input_file.json]
+    * Name of labeled dataset.
 2. [output_model]
-    * trained CRF model will be saved by this name.
+    * Trained CRF model will be saved by this name.
 
 __What it does__
 
