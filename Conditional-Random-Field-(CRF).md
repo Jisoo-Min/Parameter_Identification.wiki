@@ -79,3 +79,17 @@ __What it does__
 1. Train CRF model with ```input_file.json```.
 2. Save the model, named as ```output_model.crf```.
 3. Print evaluation.
+
+## [CRF_train.py](https://github.com/jiisoo/Parameter-Identification/blob/master/CRF/CRF_predict.py)
+
+__command__ 
+
+```python3 CRF_predict.py [CRF_model]```
+
+1. [CRF_model]
+    * enter the name of CRF model you trained
+
+__What it does__
+
+1. Enter the sentence which you want to extract chunks from.
+2. Using CRF_model you entered, it predicts labels and return the chunks based on that labels.
